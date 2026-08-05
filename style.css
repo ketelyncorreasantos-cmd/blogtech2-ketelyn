@@ -1,0 +1,212 @@
+/* --- VARIÁVEIS E PALETA ARCO-ÍRIS NEON --- */
+:root {
+    --bg-dark: #030308;
+    --card-bg: rgba(12, 12, 24, 0.65); /* Transparência ideal para visualizar as estrelas e planetas no fundo */
+    --text-main: #f0f0ff;
+    --text-sub: #b0b0d0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 50px;
+    overflow-x: hidden;
+}
+
+/* --- CANVAS DE FUNDO --- */
+#canvas-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: auto;
+}
+
+/* --- BARRA DE PROGRESSO ARCO-ÍRIS NEON --- */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff007f, #ffaa00, #00ff66, #00e5ff, #b000ff);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.8), 0 0 20px rgba(255, 0, 127, 0.6);
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+}
+
+/* --- TEXTOS COM EFEITO NEON ARCO-ÍRIS --- */
+.rainbow-text {
+    background: linear-gradient(90deg, #ff007f, #ffaa00, #00ff66, #00e5ff, #b000ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.3));
+}
+
+.rainbow-text-subtle {
+    background: linear-gradient(90deg, #ff5599, #ffcc55, #55ff99, #55d4ff, #d455ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- CABEÇALHO --- */
+header {
+    background: rgba(8, 8, 18, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 3rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1.5px;
+}
+
+header p {
+    color: var(--text-sub);
+    font-size: 1.1rem;
+}
+
+/* --- CONTAINER E CARD --- */
+.container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.post-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.2), 0 0 30px rgba(255, 0, 127, 0.2);
+}
+
+.post-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff007f, #9900ff);
+    color: #fff;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.5);
+}
+
+.post-card h2 {
+    font-size: 2.1rem;
+    margin-bottom: 1rem;
+}
+
+.post-card p {
+    color: var(--text-sub);
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+}
+
+/* --- SEÇÃO DE LIKES --- */
+.like-section {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.like-btn {
+    background: transparent;
+    color: #fff;
+    border: 2px solid transparent;
+    background-image: linear-gradient(var(--bg-dark), var(--bg-dark)), linear-gradient(90deg, #ff007f, #ffaa00, #00ff66, #00e5ff, #b000ff);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    padding: 0.8rem 1.6rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.like-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.5), 0 0 15px rgba(255, 0, 127, 0.5);
+}
+
+.like-btn.liked {
+    background: linear-gradient(90deg, #ff007f, #ffaa00, #00ff66, #00e5ff, #b000ff);
+    color: #000;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+}
+
+.like-count {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #f0f0ff;
+}
+
+/* --- BOTÃO FLUTUANTE VOLTAR AO TOPO --- */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #080812;
+    color: #fff;
+    border: 2px solid #00e5ff;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 99;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: #00e5ff;
+    color: #000;
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.8);
+}
+
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--text-sub);
+    font-size: 0.9rem;
+}
